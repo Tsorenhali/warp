@@ -663,3 +663,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### [1.1.0] - 2025-12-01
 ...
+
+
+## Authentication
+
+warp API uses bearer tokens (JWT).
+
+### Obtain a token
+```bash
+curl -X POST https://warp.example.com/api/auth/login \
+  -d '{"email":"you@example.com","password":"xxx"}'
+# → {"accessToken":"...","refreshToken":"..."}
+```
+
+### Use a token
+```bash
+curl -H 'Authorization: Bearer $TOKEN' https://warp.example.com/api/v1/items
+```
+
+### Token Lifecycle
+| Token | TTL | Refreshable |
+|-------|-----|-------------|
+| Access | 15 min | No |
+| Refresh | 7 days | Yes (rotating) |
+
+### Scopes
+`read:items`, `write:items`, `admin:users`, `admin:system`
