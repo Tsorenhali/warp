@@ -689,3 +689,10 @@ curl -H 'Authorization: Bearer $TOKEN' https://warp.example.com/api/v1/items
 
 ### Scopes
 `read:items`, `write:items`, `admin:users`, `admin:system`
+
+
+---
+Made with ❤️.
+If you find this project useful, please leave a ⭐.
+![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[MIT](https://opensource.org/licenses/MIT)
